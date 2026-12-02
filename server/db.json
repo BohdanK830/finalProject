@@ -1,0 +1,129 @@
+{
+  "books": [
+    {
+      "id": "bk_9f8a1c2e",
+      "title": "JS Part 1",
+      "author": "Kyle Simpson",
+      "year": 2020,
+      "publisher": "O'Reilly",
+      "pages": 250,
+      "copies": 3
+    },
+    {
+      "id": "bk_7d3b4e1a",
+      "title": "JS Part 2",
+      "author": "Kyle Simpson",
+      "year": 2021,
+      "publisher": "O'Reilly",
+      "pages": 310,
+      "copies": 2
+    },
+    {
+      "id": "bk_4c6e8a9f",
+      "title": "HTML+CSS book",
+      "author": "Jon Duckett",
+      "year": 2019,
+      "publisher": "Wiley",
+      "pages": 490,
+      "copies": 0
+    },
+    {
+      "id": "bk_2b5d7f3c",
+      "title": "Bootstrap",
+      "author": "Jacob Thornton",
+      "year": 2022,
+      "publisher": "Packt",
+      "pages": 210,
+      "copies": 4
+    },
+    {
+      "id": "bk_8e1a4c7b",
+      "title": "SQL Part 1",
+      "author": "Alan Beaulieu",
+      "year": 2020,
+      "publisher": "O'Reilly",
+      "pages": 360,
+      "copies": 1
+    },
+    {
+      "id": "bk_5f3c9d2e",
+      "title": "Clean Code",
+      "author": "Robert Martin",
+      "year": 2018,
+      "publisher": "Prentice Hall",
+      "pages": 464,
+      "copies": 5
+    }
+  ],
+  "visitors": [
+    {
+      "id": "vs_3a7c9e1b",
+      "fullName": "Colette Kelley",
+      "phone": "012 435 45 67"
+    },
+    {
+      "id": "vs_6d2f8b4a",
+      "fullName": "Ruby-Rose Lennon",
+      "phone": "012 647 34 24"
+    },
+    {
+      "id": "vs_9c1e5a7d",
+      "fullName": "Leanne Gibbons",
+      "phone": "012 879 78 45"
+    },
+    {
+      "id": "vs_4b8d2f6c",
+      "fullName": "Rumaisa Peel",
+      "phone": "012 456 64 67"
+    },
+    {
+      "id": "vs_7e3a9c5b",
+      "fullName": "Gene Medrano",
+      "phone": "012 245 47 89"
+    }
+  ],
+  "cards": [
+    {
+      "id": "cd_1a9f4c2b",
+      "visitorId": "vs_3a7c9e1b",
+      "bookId": "bk_9f8a1c2e",
+      "borrowDate": "12.10.2026",
+      "returnDate": "12.11.2026"
+    },
+    {
+      "id": "cd_5e2b8d7a",
+      "visitorId": "vs_6d2f8b4a",
+      "bookId": "bk_7d3b4e1a",
+      "borrowDate": "15.10.2026",
+      "returnDate": null
+    },
+    {
+      "id": "cd_8c4a1f6e",
+      "visitorId": "vs_9c1e5a7d",
+      "bookId": "bk_4c6e8a9f",
+      "borrowDate": "18.10.2026",
+      "returnDate": null
+    },
+    {
+      "id": "cd_3d7e9b2c",
+      "visitorId": "vs_4b8d2f6c",
+      "bookId": "bk_2b5d7f3c",
+      "borrowDate": "20.10.2026",
+      "returnDate": "25.11.2026"
+    },
+    {
+      "id": "cd_6f1c5a8d",
+      "visitorId": "vs_3a7c9e1b",
+      "bookId": "bk_8e1a4c7b",
+      "borrowDate": "01.11.2026",
+      "returnDate": null
+    },
+    {
+      "id": "cd_9b3d7e4f",
+      "visitorId": "vs_6d2f8b4a",
+      "bookId": "bk_9f8a1c2e",
+      "borrowDate": "10.11.2026",
+      "returnDate": "28.11.2026"
+    }
+  ]
+}
