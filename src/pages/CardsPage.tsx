@@ -7,9 +7,9 @@ import { TableToolbar } from "../components/TableToolbar"
 import { type NewCardFormValues } from "../schemas/librarySchemas"
 
 export function CardsPage() {
-  const { data: cards = [], isLoading: cardsLoading } = useCards()
-  const { data: books = [] } = useBooks()
-  const { data: visitors = [] } = useVisitors()
+  const { data: cards = [], isPending: cardsPending, isError: cardsError } = useCards()
+const { data: books = [], isPending: booksPending, isError: booksError } = useBooks()
+  const { data: visitors = [], isPending: visitorsPending, isError: visitorsError } = useVisitors()
   const { issueCard, returnCard } = useCardMutations()
 
   const [searchParams] = useSearchParams()
@@ -49,8 +49,12 @@ export function CardsPage() {
     await issueCard.mutateAsync(data)
   }
 
-  if (cardsLoading) return <p>Завантаження карток...</p>
-
+  if (cardsPending || booksPending || visitorsPending) {
+  return <p>Завантаження карток...</p>
+  }
+  if (cardsError || booksError || visitorsError) {
+    return <p className="error">Помилка завантаження даних із сервера.</p>
+  }
   return (
     <section>
       <div className="section-header">
@@ -70,47 +74,47 @@ export function CardsPage() {
           { value: "book", label: "Book" },
         ]}
       />
-
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Visitor</th>
-            <th>Book</th>
-            <th>Borrow Date</th>
-            <th>Return Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          {enrichedCards.length === 0 ? (
+      <div className="table-container">
+        <table className="data-table">
+          <thead>
             <tr>
-              <td colSpan={5}>Карток видачі не знайдено</td>
+              <th>ID</th>
+              <th>Visitor</th>
+              <th>Book</th>
+              <th>Borrow Date</th>
+              <th>Return Date</th>
             </tr>
-              ) : (enrichedCards.map((card) => (
-            <tr key={card.id}>
-              <td>{card.id}</td>
-              <td>{card.visitorName}</td>
-              <td>{card.bookTitle}</td>
-              <td>{card.borrowDate}</td>
-              <td>
-                {card.returnDate ? (
-                  card.returnDate
-                ) : (
-                  <button
-                    type="button"
-                    className="icon-btn"
-                    title="Повернути книгу"
-                    onClick={() => returnCard.mutate(card)}
-                  >
-                    <CornerDownLeft size={16} />
-                  </button>
-                )}
-              </td>
-            </tr>
-          )))}
-        </tbody>
-      </table>
-
+          </thead>
+          <tbody>
+            {enrichedCards.length === 0 ? (
+              <tr>
+                <td colSpan={5}>Карток видачі не знайдено</td>
+              </tr>
+                ) : (enrichedCards.map((card) => (
+              <tr key={card.id}>
+                <td>{card.id}</td>
+                <td>{card.visitorName}</td>
+                <td>{card.bookTitle}</td>
+                <td>{card.borrowDate}</td>
+                <td>
+                  {card.returnDate ? (
+                    card.returnDate
+                  ) : (
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      title="Повернути книгу"
+                      onClick={() => returnCard.mutate(card)}
+                    >
+                      <CornerDownLeft size={16} />
+                    </button>
+                  )}
+                </td>
+              </tr>
+            )))}
+          </tbody>
+        </table>
+      </div>
       <NewCardDialog
         open={dialogOpen}
         visitors={visitors}

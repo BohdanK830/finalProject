@@ -43,7 +43,7 @@
       "year": 2020,
       "publisher": "O'Reilly",
       "pages": 360,
-      "copies": 1
+      "copies": 2
     },
     {
       "id": "bk_5f3c9d2e",
@@ -116,7 +116,7 @@
       "visitorId": "vs_3a7c9e1b",
       "bookId": "bk_8e1a4c7b",
       "borrowDate": "01.11.2026",
-      "returnDate": null
+      "returnDate": "2026-12-06"
     },
     {
       "id": "cd_9b3d7e4f",
@@ -125,5 +125,6 @@
       "borrowDate": "10.11.2026",
       "returnDate": "28.11.2026"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

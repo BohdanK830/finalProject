@@ -26,6 +26,7 @@ export function NewCardDialog({
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<NewCardFormValues>({
     resolver: zodResolver(newCardSchema),
@@ -45,8 +46,14 @@ export function NewCardDialog({
   }, [open, reset])
 
   const onSubmit = async (values: NewCardFormValues) => {
-    await onSubmitData(values)
-    onClose()
+    try {
+      await onSubmitData(values)
+      onClose()
+    } catch (err) {
+      setError("root", {
+        message: err instanceof Error ? err.message : "Помилка збереження. Перевірте з'єднання із сервером.",
+      })
+    }
   }
 
   return (
@@ -84,7 +91,7 @@ export function NewCardDialog({
           </select>
           {errors.bookId && <span className="error">{errors.bookId.message}</span>}
         </div>
-
+        {errors.root && <p className="error">{errors.root.message}</p>}
         <button type="submit" className="save-btn" disabled={isSubmitting}>
           Save
         </button>

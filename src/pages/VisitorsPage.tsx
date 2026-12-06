@@ -68,44 +68,44 @@ export function VisitorsPage() {
           { value: "fullName", label: "Name" },
         ]}
       />
-
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Phone</th>
-            <th>Edit</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filteredVisitors.length === 0 ? (
+      <div className="table-container">
+        <table className="data-table">
+          <thead>
             <tr>
-              <td colSpan={4}>Відвідувачів не знайдено</td>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Edit</th>
             </tr>
-            ) : (filteredVisitors.map((visitor) => (
-            <tr key={visitor.id}>
-              <td>{visitor.id}</td>
-              <td>{visitor.fullName}</td>
-              <td>{visitor.phone}</td>
-              <td>
-                <button
-                  type="button"
-                  className="icon-btn"
-                  title="Edit"
-                  onClick={() => {
-                    setEditingVisitor(visitor)
-                    setDialogOpen(true)
-                  }}
-                >
-                  <Pencil size={16} />
-                </button>
-              </td>
-            </tr>
-          )))}
-        </tbody>
-      </table>
-
+          </thead>
+          <tbody>
+            {filteredVisitors.length === 0 ? (
+              <tr>
+                <td colSpan={4}>Відвідувачів не знайдено</td>
+              </tr>
+              ) : (filteredVisitors.map((visitor) => (
+              <tr key={visitor.id}>
+                <td>{visitor.id}</td>
+                <td>{visitor.fullName}</td>
+                <td>{visitor.phone}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    title="Edit"
+                    onClick={() => {
+                      setEditingVisitor(visitor)
+                      setDialogOpen(true)
+                    }}
+                  >
+                    <Pencil size={16} />
+                  </button>
+                </td>
+              </tr>
+            )))}
+          </tbody>
+        </table>
+      </div>
       <VisitorsFormDialog
         open={dialogOpen}
         visitor={editingVisitor}

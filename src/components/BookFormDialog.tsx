@@ -23,6 +23,7 @@ export function BookFormDialog({
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<BookFormValues>({
     resolver: zodResolver(bookSchema),
@@ -67,8 +68,14 @@ export function BookFormDialog({
   }, [open, book, reset])
 
   const onSubmit = async (values: BookFormValues) => {
-    await onSubmitData(values)
-    onClose()
+    try {
+      await onSubmitData(values)
+      onClose()
+    } catch (err) {
+      setError("root", {
+        message: err instanceof Error ? err.message : "Помилка збереження. Перевірте з'єднання із сервером.",
+      })
+    }
   }
 
   return (
@@ -116,7 +123,7 @@ export function BookFormDialog({
             <input type="number" {...register("copies", { valueAsNumber: true })} />
             {errors.copies && <span className="error">{errors.copies.message}</span>}
         </div>
-
+        {errors.root && <p className="error">{errors.root.message}</p>}
         <button type="submit" className="save-btn" disabled={isSubmitting}>
           Save
         </button>

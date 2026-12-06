@@ -13,7 +13,7 @@ interface VisitorsFormDialogProps {
 
 export function VisitorsFormDialog({open, visitor, onClose, onSubmitData}: VisitorsFormDialogProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
-    const {register, handleSubmit, reset, formState: {errors, isSubmitting}} = useForm<VisitorFormValues>({
+    const {register, handleSubmit, reset, setError, formState: {errors, isSubmitting}} = useForm<VisitorFormValues>({
         resolver: zodResolver(visitorSchema),
         defaultValues: { fullName: "", phone: "" },
     }); 
@@ -34,15 +34,21 @@ export function VisitorsFormDialog({open, visitor, onClose, onSubmitData}: Visit
     }, [open, visitor, reset]);
 
     const onSubmit = async (values: VisitorFormValues) => {
-        await onSubmitData(values);
-        onClose();
+        try {
+            await onSubmitData(values)
+            onClose()
+        } catch (err) {
+            setError("root", {
+            message: err instanceof Error ? err.message : "Помилка збереження. Перевірте з'єднання із сервером.",
+            })
+        }
     }
 
     return (
         <dialog ref={dialogRef} className="modal-dialog" onClose={onClose}>
             <div className="modal-header">
                 <h3>{visitor ? "Edit Visitor" : "Add Visitor"}</h3>
-                <button type="button" className="Close-btn" onClick={onClose}>X</button>
+                <button type="button" className="close-btn" onClick={onClose}>X</button>
             </div>
             <form onSubmit={handleSubmit(onSubmit)} className="modal-form">
                 <div className="form-field">
@@ -59,6 +65,7 @@ export function VisitorsFormDialog({open, visitor, onClose, onSubmitData}: Visit
                         <span className="error">{errors.phone.message}</span>
                     )}
                 </div>
+                {errors.root && <p className="error">{errors.root.message}</p>}
                 <button type="submit" className="save-btn" disabled={isSubmitting}>
                     Save
                 </button>

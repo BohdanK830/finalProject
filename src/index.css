@@ -27,6 +27,7 @@ body {
 
 .main-nav {
   display: flex;
+  flex-wrap: wrap;
   background-color: #3b3b3b;
 }
 
@@ -223,5 +224,35 @@ body {
 @media (max-width: 768px) {
   .stats-grid {
     grid-template-columns: 1fr;
+  }
+}
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.not-found {
+  text-align: center;
+  padding: 40px 16px;
+}
+
+.not-found h2 {
+  color: #169c8f;
+  margin-bottom: 8px;
+}
+
+.not-found a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #169c8f;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .nav-link {
+    flex: 1;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 14px;
   }
 }

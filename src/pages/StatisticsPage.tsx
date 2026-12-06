@@ -2,9 +2,9 @@ import { useMemo } from "react"
 import { useBooks, useCards, useVisitors } from "../api/useLibraryApi"
 
 export function StatisticsPage() {
-  const { data: cards = [], isLoading } = useCards()
-  const { data: books = [] } = useBooks()
-  const { data: visitors = [] } = useVisitors()
+  const { data: cards = [], isPending: cardsPending, isError: cardsError } = useCards()
+  const { data: books = [], isPending: booksPending, isError: booksError } = useBooks()
+  const { data: visitors = [], isPending: visitorsPending, isError: visitorsError } = useVisitors()
 
   const { topBooks, topVisitors } = useMemo(() => {
     const bookCounts = new Map<string, number>()
@@ -41,7 +41,12 @@ export function StatisticsPage() {
     return { topBooks: sortedBooks, topVisitors: sortedVisitors }
   }, [cards, books, visitors])
 
-  if (isLoading) return <p>Розрахунок статистики...</p>
+  if (cardsPending || booksPending || visitorsPending) {
+  return <p>Розрахунок статистики...</p>
+  }
+  if (cardsError || booksError || visitorsError) {
+    return <p className="error">Помилка завантаження даних із сервера.</p>
+  }
 
  return (
     <section className="stats-grid">
